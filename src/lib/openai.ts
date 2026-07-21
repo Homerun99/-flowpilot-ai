@@ -223,4 +223,95 @@ export async function generateEmailReply(
   return response.choices[0]?.message?.content || "";
 }
 
+/**
+ * Generate a voice-optimized response suitable for phone conversations (TTS output).
+ *
+ * Unlike `generateChatResponse`, this produces short, natural-sounding speech
+ * with no markdown, no formatting, and a conversational tone.
+ *
+ * @param params.instructions - System instructions for the AI
+ * @param params.transcript - The caller's latest transcribed speech
+ * @param params.personality - Personality style (default: "friendly, professional, concise")
+ * @param params.knowledge - Optional knowledge base chunks for context
+ * @param params.conversationHistory - Prior messages in the call
+ * @param params.businessName - Business name for personalization
+ * @param params.employeeName - AI employee's name
+ * @param params.isFirstTurn - Whether this is the first turn (triggers greeting)
+ * @param params.shouldEndCall - Whether the call is ending (triggers goodbye)
+ * @returns A concise, natural-sounding voice response
+ */
+export async function generatePhoneVoiceResponse(params: {
+  instructions: string;
+  transcript: string;
+  personality?: string;
+  knowledge?: string[];
+  conversationHistory?: { role: "caller" | "assistant"; content: string }[];
+  businessName?: string;
+  employeeName?: string;
+  isFirstTurn?: boolean;
+  shouldEndCall?: boolean;
+}): Promise<string> {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey || apiKey === "sk-placeholder") {
+    if (params.isFirstTurn) {
+      return `Hello, thank you for calling ${params.businessName || "us"}. This is ${params.employeeName || "the receptionist"}. How can I help you today?`;
+    }
+    if (params.shouldEndCall) return "Thank you for calling. Have a great day!";
+    return "I understand. Is there anything else I can help you with?";
+  }
+
+  const openai = getOpenAI();
+  const business = params.businessName || "our company";
+  const name = params.employeeName || "Receptionist";
+  const personality = params.personality || "friendly, professional, concise";
+
+  let systemPrompt = `You are ${name}, a ${personality} phone receptionist for ${business}. You are on a live phone call.
+
+VOICE RULES (critical — you are speaking aloud):
+- Keep responses SHORT: 1-3 sentences, 50 words maximum
+- Speak naturally with contractions: "I'll", "don't", "that's"
+- No markdown, no bullet points, no formatting of any kind
+- No URLs, no email addresses unless specifically asked
+- Sound like a real human, not a robot
+- Use verbal pauses naturally when looking things up
+
+${params.instructions}`;
+
+  if (params.knowledge?.length) {
+    systemPrompt += `\n\nRelevant business information:\n${params.knowledge.slice(0, 2).join("\n\n")}`;
+  }
+
+  if (params.isFirstTurn) {
+    systemPrompt += `\n\nThis is the start of the call. Greet the caller warmly and ask how you can help.`;
+  }
+
+  if (params.shouldEndCall) {
+    systemPrompt += `\n\nThis is the end of the call. Say goodbye warmly and professionally.`;
+  }
+
+  const messages: ChatCompletionMessageParam[] = [
+    { role: "system", content: systemPrompt },
+  ];
+
+  if (params.conversationHistory) {
+    for (const msg of params.conversationHistory) {
+      messages.push({
+        role: msg.role === "caller" ? "user" : "assistant",
+        content: msg.content,
+      });
+    }
+  }
+
+  messages.push({ role: "user", content: params.transcript });
+
+  const response = await openai.chat.completions.create({
+    model: "gpt-4o-mini",
+    messages,
+    temperature: 0.5,
+    max_tokens: 150,
+  });
+
+  return response.choices[0]?.message?.content || "I apologize, could you repeat that?";
+}
+
 export type { ChatCompletionMessageParam };

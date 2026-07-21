@@ -14,6 +14,7 @@ import {
   FileText,
   Receipt,
   BarChart3,
+  Phone,
   Settings,
   Shield,
   ChevronLeft,
@@ -34,6 +35,7 @@ const navItems = [
   { href: "/dashboard/proposals", label: "Proposals", icon: FileText },
   { href: "/dashboard/invoices", label: "Invoices", icon: Receipt },
   { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/dashboard/settings/phone", label: "Phone", icon: Phone },
   { href: "/dashboard/admin", label: "Admin", icon: Shield },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];

@@ -45,6 +45,7 @@ const initialEmployees: AIEmployee[] = [
   { id: "1", name: "Sarah", emoji: "👩‍💼", role: "Lead Qualifier", personality: "Professional, friendly", instructions: "Qualify incoming leads based on budget, timeline, and fit.", active: true, tools: ["email", "leads"], knowledgeSources: 3, createdAt: "2026-06-15" },
   { id: "2", name: "Alex", emoji: "👨‍💻", role: "Email Assistant", personality: "Concise, helpful", instructions: "Draft and reply to emails. Maintain professional tone.", active: true, tools: ["email"], knowledgeSources: 2, createdAt: "2026-06-20" },
   { id: "3", name: "Emma", emoji: "👩‍🔧", role: "Scheduler", personality: "Organized, punctual", instructions: "Manage appointments, send reminders, handle rescheduling.", active: false, tools: ["calendar", "email"], knowledgeSources: 1, createdAt: "2026-06-22" },
+  { id: "4", name: "ReceptionBot", emoji: "📞", role: "Phone Receptionist", personality: "Professional, courteous, knowledgeable", instructions: "Answers incoming calls 24/7, books appointments, captures leads, answers FAQs, and forwards complex calls to human team members.", active: true, tools: ["calendar", "leads", "email", "documents"], knowledgeSources: 4, createdAt: "2026-07-20" },
 ];
 
 const toolIcons: Record<string, React.ReactNode> = { email: <Mail className="h-3.5 w-3.5" />, leads: <MessageSquare className="h-3.5 w-3.5" />, calendar: <Calendar className="h-3.5 w-3.5" />, documents: <FileText className="h-3.5 w-3.5" /> };

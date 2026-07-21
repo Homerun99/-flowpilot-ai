@@ -16,6 +16,7 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
+  Phone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -425,6 +426,10 @@ export default function SettingsPage() {
           <TabsTrigger value="api">
             <Key className="h-4 w-4" />
             API Keys
+          </TabsTrigger>
+          <TabsTrigger value="phone" onClick={(e) => { e.preventDefault(); window.location.href = "/dashboard/settings/phone"; }}>
+            <Phone className="h-4 w-4" />
+            Phone
           </TabsTrigger>
         </TabsList>
 

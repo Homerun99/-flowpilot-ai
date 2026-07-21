@@ -38,6 +38,7 @@ const PREBUILT_EMPLOYEES = [
   { id: "scheduler", name: "Appointment Scheduler", icon: "📅", description: "Books appointments, sends confirmations, handles rescheduling" },
   { id: "proposal-writer", name: "Proposal Writer", icon: "📄", description: "Creates proposals, estimates, and quotes from templates" },
   { id: "support-agent", name: "Support Agent", icon: "🎧", description: "Answers FAQs, resolves common issues, escalates complex cases" },
+  { id: "phone-receptionist", name: "Phone Receptionist", icon: "📞", description: "Answers incoming calls, books appointments, captures leads, and answers questions 24/7" },
 ];
 
 const PREBUILT_AUTOMATIONS = [
